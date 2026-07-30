@@ -1,0 +1,55 @@
+# 🏥 AI-Augmented Healthcare Insurance Claims Risk Analysis
+
+## 📌 Overview
+An end-to-end data analytics project that identifies high-risk health insurance claims using rule-based risk scoring, and leverages Generative AI (Google Gemini) to auto-generate human-readable risk explanations for each flagged claim — bridging the gap between raw analytics and actionable, analyst-ready insights.
+
+## 🎯 Problem Statement
+Healthcare insurers process thousands of claims monthly, and manually reviewing each one for fraud/risk indicators is time-consuming and inconsistent. This project builds a scalable risk-detection pipeline combined with AI-generated explanations, reducing manual review time and improving explainability for claims adjusters.
+
+## 🛠️ Tools & Technologies
+| Category | Tools Used |
+|---|---|
+| Data Processing | Python, Pandas |
+| Risk Scoring | Rule-based multi-signal scoring engine |
+| Generative AI | Google Gemini API (gemini-2.0-flash-lite) |
+| Environment | Google Colab |
+| Data Source | Healthcare Fraud Detection Dataset (10,000 records, 21 features) |
+
+## 🏗️ Pipeline Architecture
+
+Raw Claims Data (CSV)
+↓
+Data Cleaning & Feature Review
+↓
+Rule-Based Risk Scoring Engine
+(Approval Ratio, Claim Timing, Provider Volume,
+Claim Amount, Chronic Condition Flags)
+↓
+High-Risk Claim Filtering (Risk Score ≥ 4)
+↓
+GenAI Explanation Layer (Gemini API)
+→ Natural-language risk justification per claim
+↓
+Analyst-Ready Risk Report
+
+## 📊 Methodology
+1. **Feature Engineering** — Combined 5 risk signals (approval ratio, days between service & claim, provider claim frequency, claim amount percentile, chronic condition status) into a weighted composite Risk Score.
+2. **High-Risk Segmentation** — Isolated the top ~2.4% of claims (239 of 10,000) as high-risk for focused review.
+3. **AI-Generated Explanations** — Used Gemini to convert structured claim data into a 2–3 sentence plain-English explanation for each flagged claim, mimicking how a fraud analyst would justify a flag — improving interpretability for non-technical stakeholders.
+
+## 🔑 Key Insights
+- ~2.4% of claims exhibited multiple simultaneous red flags (low approval ratio + late submission + high provider volume).
+- Claims submitted 90+ days after service showed disproportionately higher risk scores.
+- Providers with abnormally high monthly claim volume (top 10th percentile) were a recurring risk driver.
+
+## 💡 Business Recommendation
+Insurers can integrate this rule + GenAI hybrid approach as a **first-pass triage layer** before human review — cutting manual audit time while giving adjusters instant, readable context on *why* a claim was flagged, rather than just a risk number.
+
+## 🚀 Future Scope
+- Replace rule-based scoring with a trained ML classifier (Random Forest / XGBoost)
+- Deploy as an interactive dashboard (Streamlit/Looker Studio)
+- Extend GenAI layer to generate provider-level risk summaries
+
+## 👩‍💻 Author
+**Navya Vashistha** | B.Tech CSE (Data Science & Big Data Analysis), IILM University  
+GitHub: [Navya2057](https://github.com/Navya2057) | [LinkedIn](https://linkedin.com/in/navya-vashistha-71386629b)
